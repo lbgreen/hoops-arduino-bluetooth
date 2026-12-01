@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Interaktives BLE-UART-Terminal fuer das Hoops-Projekt (macOS)."""
+"""Interactive BLE UART terminal for the Hoops project (macOS).
+
+Hoops 프로젝트(macOS)를 위한 대화형 BLE UART 터미널입니다.
+"""
 
 import argparse
 import asyncio
@@ -29,18 +32,18 @@ def select_characteristic(characteristics, property_name: str, prompt: str):
         print(f"  {index}: {char.uuid} ({', '.join(char.properties)})")
     while True:
         try:
-            choice = int(input("Nummer: "))
+            choice = int(input("Number: "))
             return candidates[choice - 1]
         except (ValueError, IndexError):
-            print("Bitte eine gueltige Nummer eingeben.")
+            print("Please enter a valid number.")
 
 
 async def scan(timeout: float = 10.0):
-    print(f"Suche {timeout:g} Sekunden nach BLE-Geraeten ...")
+    print(f"Scanning for BLE devices for {timeout:g} seconds ...")
     found = await BleakScanner.discover(timeout=timeout, return_adv=True)
     devices = []
     for device, advertisement in found.values():
-        name = advertisement.local_name or device.name or "(ohne Namen)"
+        name = advertisement.local_name or device.name or "(unnamed)"
         services = ", ".join(short_uuid(u) for u in advertisement.service_uuids)
         devices.append((name, device, services, advertisement.rssi))
     devices.sort(key=lambda item: item[3], reverse=True)
@@ -57,14 +60,14 @@ async def scan(timeout: float = 10.0):
 
 
 async def terminal(device, inspect_only: bool, probe_only: bool):
-    print(f"Verbinde mit {device.name or device.address} ...")
+    print(f"Connecting to {device.name or device.address} ...")
     loop = asyncio.get_running_loop()
     closing = False
 
     def on_disconnect(_client):
         if not closing:
             loop.call_soon_threadsafe(
-                print, "\nBLE-Verbindung getrennt. Naechste Eingabe startet die Neuverbindung."
+                print, "\nBLE disconnected. The next input will reconnect."
             )
 
     async with BleakClient(
@@ -74,7 +77,7 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
             char for service in client.services for char in service.characteristics
         ]
         if inspect_only:
-            print("BLE-Charakteristiken:")
+            print("BLE characteristics:")
             for char in characteristics:
                 print(f"  {char.uuid}: {', '.join(char.properties)}")
             closing = True
@@ -84,17 +87,17 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
             char for char in characteristics
             if "write" in char.properties or "write-without-response" in char.properties
         ]
-        notify = select_characteristic(characteristics, "notify", "Empfangskanal waehlen:")
+        notify = select_characteristic(characteristics, "notify", "Select receive channel:")
         if notify is None:
-            notify = select_characteristic(characteristics, "indicate", "Empfangskanal waehlen:")
-        write = select_characteristic(writable, "write", "Sendekanal waehlen:")
+            notify = select_characteristic(characteristics, "indicate", "Select receive channel:")
+        write = select_characteristic(writable, "write", "Select send channel:")
         if write is None:
             write = select_characteristic(
-                writable, "write-without-response", "Sendekanal waehlen:"
+                writable, "write-without-response", "Select send channel:"
             )
         if write is None:
-            raise RuntimeError("Keine beschreibbare BLE-Charakteristik gefunden.")
-        print(f"UART-Kanal: {short_uuid(write.uuid)}")
+            raise RuntimeError("No writable BLE characteristic found.")
+        print(f"UART channel: {short_uuid(write.uuid)}")
 
         got_reply = asyncio.Event()
         pending = bytearray()
@@ -108,7 +111,7 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
                 )
                 pending.clear()
                 if message:
-                    suffix = " [unvollstaendig]" if partial else ""
+                    suffix = " [incomplete]" if partial else ""
                     print(f"\nArduino: {message}{suffix}")
                     got_reply.set()
             flush_handle = None
@@ -138,7 +141,7 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
 
             await client.start_notify(notify, show_message)
         else:
-            print("Kein Benachrichtigungskanal: Senden funktioniert ggf. ohne Antwortanzeige.")
+            print("No notification channel: commands may work without displaying replies.")
 
         if probe_only:
             await client.write_gatt_char(
@@ -146,13 +149,13 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
             )
             try:
                 await asyncio.wait_for(got_reply.wait(), timeout=4.0)
-                print("BLE-UART-Test erfolgreich.")
+                print("BLE UART test succeeded.")
             except asyncio.TimeoutError:
-                print("Keine Arduino-Antwort: UART-Verkabelung und 9600 Baud pruefen.")
+                print("No Arduino reply: check UART wiring and 9600 baud.")
             closing = True
             return
 
-        print("Verbunden. Winkelsketch: zuerst C, dann A-E; s=Halt, ?=Status, q=Ende.")
+        print("Connected. Angle sketch: C first, then A-E; s=Stop, ?=Status, q=Quit.")
         while True:
             try:
                 command = (await asyncio.to_thread(input, "BLE> ")).strip()
@@ -162,12 +165,12 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
                 break
             if not client.is_connected:
                 raise ConnectionError(
-                    f"Befehl {command or '(leer)'} nicht gesendet; Verbindung getrennt"
+                    f"Command {command or '(empty)'} not sent; connection lost"
                 )
             if command not in {"r", "R", "s", "S", "?", "a", "A", "b", "B", "c", "C", "d", "D", "e", "E"} and not re.fullmatch(
                 r"[Aa]\d{1,3}", command
             ):
-                print("A-E, A<Gradzahl>, s, ?, q (oder r fuer alten Sweep) eingeben.")
+                print("Enter A-E, A<degrees>, s, ?, q (or r for the old sweep).")
                 continue
             try:
                 await client.write_gatt_char(
@@ -177,7 +180,7 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
                 )
             except Exception as exc:
                 raise ConnectionError(
-                    f"Befehl {command} eventuell nicht gesendet: {exc}"
+                    f"Command {command} may not have been sent: {exc}"
                 ) from exc
         if notify is not None and client.is_connected:
             await client.stop_notify(notify)
@@ -186,10 +189,10 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
 
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scan", action="store_true", help="Nur BLE-Geraete anzeigen")
-    parser.add_argument("--address", help="macOS-BLE-UUID aus dem Scan direkt waehlen")
-    parser.add_argument("--inspect", action="store_true", help="Kanäle lesen, keine Befehle senden")
-    parser.add_argument("--probe", action="store_true", help="Nur ? senden und Arduino-Antwort pruefen")
+    parser.add_argument("--scan", action="store_true", help="List BLE devices only")
+    parser.add_argument("--address", help="Select a macOS BLE UUID from the scan")
+    parser.add_argument("--inspect", action="store_true", help="List channels without sending commands")
+    parser.add_argument("--probe", action="store_true", help="Send only ? and check the Arduino reply")
     args = parser.parse_args()
 
     devices = await scan()
@@ -200,14 +203,14 @@ async def main():
         selected_address = args.address
     else:
         if not devices:
-            raise RuntimeError("Kein passendes BLE-Geraet gefunden.")
+            raise RuntimeError("No matching BLE device found.")
         while True:
             try:
-                number = int(input("Nummer des Hoops-Moduls: "))
+                number = int(input("Number of the Hoops module: "))
                 selected_address = devices[number - 1][1].address
                 break
             except (ValueError, IndexError):
-                print("Bitte eine Nummer aus der Liste eingeben.")
+                print("Please enter a number from the list.")
 
     while True:
         matches = [item[1] for item in devices if item[1].address == selected_address]
@@ -218,10 +221,10 @@ async def main():
             except Exception as exc:
                 if args.inspect or args.probe:
                     raise
-                print(f"Verbindung unterbrochen: {exc}")
-                print("Suche das Modul erneut. Danach ? fuer Status senden.")
+                print(f"Connection interrupted: {exc}")
+                print("Scanning for the module again. Send ? for status afterward.")
         elif args.inspect or args.probe:
-            raise RuntimeError("BLE-Adresse nicht im aktuellen Scan gefunden.")
+            raise RuntimeError("BLE address not found in the current scan.")
         await asyncio.sleep(2)
         devices = await scan(timeout=5.0)
 
@@ -230,5 +233,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except Exception as exc:
-        print(f"BLE-Fehler: {exc}")
+        print(f"BLE error: {exc}")
         raise SystemExit(1) from exc

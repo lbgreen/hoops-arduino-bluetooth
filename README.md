@@ -1,45 +1,46 @@
-# Hoops: Arduino und Bluetooth
+# Hoops: Arduino and Bluetooth
+# Hoops: 아두이노와 블루투스
 
-Arduino-Code und Mac-BLE-Terminal für den Servo-Test am Hoops-Werfer. Der aktuelle
-Sketch steuert einen TianKongRC MG996R mit 270° Stellweg an D9. Die Befehle
-stellen den Winkel der **Servowelle** ein; der Winkel der Schussbahn muss nach
-dem Einbau noch gemessen und kalibriert werden.
+Arduino sketches and a macOS BLE terminal for testing the Hoops launcher servo. The current sketch controls a TianKongRC MG996R 270° positional servo on D9. Commands set the **servo shaft angle**; the launch angle must be measured and calibrated after installation.
 
-## Aktueller Stand
+Hoops 발사 장치의 서보를 시험하기 위한 아두이노 스케치와 macOS BLE 터미널입니다. 현재 스케치는 D9에 연결된 TianKongRC MG996R 270° 위치 제어 서보를 제어합니다. 명령은 **서보 축 각도**를 설정하며, 실제 발사 각도는 설치 후 측정하고 보정해야 합니다.
 
-- [Winkelsteuerung für den Uno](hoops_bluetooth_angle/README.md): `C` zentriert
-  zuerst auf 135°, danach wählen `A` bis `E` die Positionen 45°, 90°, 135°,
-  180° und 225°. `A<Gradzahl>` erlaubt 15–255°, `S` hält die Bewegung an und
-  `?` zeigt den Status.
-- [BLE-Terminal für macOS](ble_terminal/README.md): verbindet den Mac mit dem
-  CC2541-Modul über den Dienst FFE0 und die Charakteristik FFE1.
-- Die übrigen Sketch-Ordner enthalten frühere Diagnose- und Sweep-Versuche.
+## Current project state
+## 현재 프로젝트 상태
 
-Die BLE-Verbindung ist noch ein Prototyp: Bei Servobewegungen wurde ein
-Verbindungsabbruch beobachtet. Wenn `?` danach „zuerst C“ meldet, ist der Uno
-neu gestartet. Die Ursache ist noch nicht abschließend geklärt; Versorgung,
-gemeinsame Masse und Leitungen sollten geprüft werden. Bei Verbindungsverlust
-fährt der Sketch zum zuletzt empfangenen Ziel weiter und hält dort die Position.
+- [Uno angle control](hoops_bluetooth_angle/README.md): Send `C` first to center at 135°. Then `A` through `E` select 45°, 90°, 135°, 180°, and 225°. `A<degrees>` accepts 15–255°, `S` stops motion, and `?` shows status.
+  [Uno 각도 제어](hoops_bluetooth_angle/README.md): 먼저 `C`를 보내 135°로 중앙 정렬합니다. 이후 `A`부터 `E`까지 45°, 90°, 135°, 180°, 225°를 선택합니다. `A<degrees>`는 15~255°를 허용하고, `S`는 움직임을 멈추며, `?`는 상태를 표시합니다.
+- [macOS BLE terminal](ble_terminal/README.md): Connects to the CC2541 module through service FFE0 and characteristic FFE1.
+  [macOS BLE 터미널](ble_terminal/README.md): 서비스 FFE0과 특성 FFE1을 통해 CC2541 모듈에 연결합니다.
+- Other sketch folders contain earlier diagnostics and sweep experiments.
+  다른 스케치 폴더에는 이전 진단 코드와 반복 이동 시험 코드가 들어 있습니다.
 
-## Anschluss
+The BLE connection is still a prototype. Disconnects have been observed during servo movement. If `?` responds with “send C first” after reconnecting, the Uno has restarted. The cause has not been confirmed; check the power supply, shared ground, and wiring. On connection loss, the sketch continues toward the last received target and holds that position.
 
-| Verbindung | Anschluss |
+BLE 연결은 아직 시제품 단계입니다. 서보가 움직이는 동안 연결이 끊어진 사례가 있습니다. 재연결 후 `?`의 응답이 “send C first”라면 Uno가 다시 시작된 것입니다. 원인은 아직 확인되지 않았으므로 전원, 공통 GND, 배선을 점검하세요. 연결이 끊겨도 스케치는 마지막으로 받은 목표 위치까지 이동한 뒤 그 위치를 유지합니다.
+
+## Wiring
+## 배선
+
+| Connection<br>연결 | Pin or supply<br>핀 또는 전원 |
 | --- | --- |
-| Servo-Signal | Uno D9 |
-| Servo-Versorgung | Separate geregelte 5–6 V mit mindestens 2 A Stromreserve |
-| Servo-GND | Mit Uno-GND verbinden |
+| Servo signal<br>서보 신호 | Uno D9 |
+| Servo power<br>서보 전원 | Separate regulated 5–6 V supply with at least 2 A capacity<br>별도의 안정적인 5~6V 전원, 최소 2A 용량 |
+| Servo ground<br>서보 GND | Connect to Uno GND<br>Uno GND에 연결 |
 | CC2541 TXD | Uno D10 |
-| CC2541 RXD | Uno D11 über 1 kΩ; vom RXD zusätzlich 2 kΩ nach GND |
-| CC2541 VCC/GND | Uno 5 V/GND, sofern die ZS-040-Trägerplatine 5 V Eingang erlaubt |
+| CC2541 RXD | Uno D11 through 1 kΩ; also connect RXD to GND through 2 kΩ<br>Uno D11에서 1kΩ을 거쳐 연결하고 RXD에서 GND로 2kΩ 연결 |
+| CC2541 VCC/GND | Uno 5 V/GND, only if the ZS-040 carrier board accepts a 5 V input<br>ZS-040 기판이 5V 입력을 허용하는 경우에만 Uno 5V/GND에 연결 |
 
-Den Servo nicht aus dem 5-V-Pin des Uno und nicht direkt aus einer
-9-V-Batterie versorgen. Nach dem Abziehen des Laptops braucht der Uno weiterhin
-Strom, zum Beispiel über eine USB-Powerbank. Die Sketches werden per USB auf
-den Uno geladen; dieses BLE-Modul ersetzt den USB-Upload nicht.
+Do not power the servo from the Uno 5 V pin or connect a 9 V battery directly to it. After unplugging the laptop, the Uno still needs power, such as a USB power bank. Upload sketches to the Uno by USB; this BLE module does not replace USB uploading.
 
-## Starten
+Uno의 5V 핀으로 서보에 전원을 공급하거나 9V 배터리를 서보에 직접 연결하지 마세요. 노트북을 분리한 뒤에도 Uno에는 USB 보조 배터리 같은 전원이 필요합니다. 스케치는 USB로 Uno에 업로드해야 하며, 이 BLE 모듈은 USB 업로드를 대신하지 않습니다.
 
-Im Repository-Ordner:
+## Start the BLE terminal
+## BLE 터미널 시작
+
+From the repository root:
+
+저장소의 최상위 폴더에서 실행하세요.
 
 ```bash
 python3 -m venv ble_terminal/.venv
@@ -47,6 +48,6 @@ ble_terminal/.venv/bin/python -m pip install -r ble_terminal/requirements.txt
 ble_terminal/.venv/bin/python ble_terminal/ble_terminal.py
 ```
 
-Im Scan das Hoops-Modul mit `ffe0` auswählen. Zuerst `C` senden, dann `A` bis
-`E`. Die vollständige Bedienung und Hinweise zum Arduino-Upload stehen in den
-verlinkten Anleitungen.
+Select the Hoops module advertising `ffe0`. Send `C` first, then `A` through `E`. The linked guides explain all commands and Arduino uploading.
+
+검색 목록에서 `ffe0`을 알리는 Hoops 모듈을 선택하세요. 먼저 `C`를 보내고 이후 `A`부터 `E`까지 사용하세요. 모든 명령과 아두이노 업로드 방법은 위의 연결된 안내문에 있습니다.

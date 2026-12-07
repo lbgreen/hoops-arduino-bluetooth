@@ -155,7 +155,7 @@ async def terminal(device, inspect_only: bool, probe_only: bool):
             closing = True
             return
 
-        print("Connected. Angle sketch: C first, then A-E; s=Stop, ?=Status, q=Quit.")
+        print("Connected. Tilt sketch: C first, then A-E; s=Stop, ?=Status, q=Quit.")
         while True:
             try:
                 command = (await asyncio.to_thread(input, "BLE> ")).strip()

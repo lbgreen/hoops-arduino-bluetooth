@@ -1,15 +1,15 @@
 # Hoops: Arduino and Bluetooth
 # Hoops: 아두이노와 블루투스
 
-Arduino sketches and a macOS BLE terminal for testing the Hoops launcher servo. The current sketch controls a TianKongRC MG996R 270° positional servo on D9. Commands set the **servo shaft angle**; the launch angle must be measured and calibrated after installation.
+Arduino sketches and a macOS BLE terminal for testing the Hoops launcher. The current sketch controls only the **180° tilt servo on D9**. The separate 360° shooting motor is not controlled until its type, pin, and stop method are confirmed. Commands set a nominal servo angle; the launch angle must be measured and calibrated after installation.
 
-Hoops 발사 장치의 서보를 시험하기 위한 아두이노 스케치와 macOS BLE 터미널입니다. 현재 스케치는 D9에 연결된 TianKongRC MG996R 270° 위치 제어 서보를 제어합니다. 명령은 **서보 축 각도**를 설정하며, 실제 발사 각도는 설치 후 측정하고 보정해야 합니다.
+Hoops 발사 장치를 시험하기 위한 아두이노 스케치와 macOS BLE 터미널입니다. 현재 스케치는 **D9의 180° 기울기 서보만** 제어합니다. 별도의 360° 발사 모터는 종류, 핀, 정지 방법이 확인될 때까지 제어하지 않습니다. 명령은 명목상 서보 각도를 설정하며 실제 발사 각도는 설치 후 측정하고 보정해야 합니다.
 
 ## Current project state
 ## 현재 프로젝트 상태
 
-- [Uno angle control](hoops_bluetooth_angle/README.md): Send `C` first to center at 135°. Then `A` through `E` select 45°, 90°, 135°, 180°, and 225°. `A<degrees>` accepts 15–255°, `S` stops motion, and `?` shows status.
-  [Uno 각도 제어](hoops_bluetooth_angle/README.md): 먼저 `C`를 보내 135°로 중앙 정렬합니다. 이후 `A`부터 `E`까지 45°, 90°, 135°, 180°, 225°를 선택합니다. `A<degrees>`는 15~255°를 허용하고, `S`는 움직임을 멈추며, `?`는 상태를 표시합니다.
+- [Uno tilt control](hoops_bluetooth_angle/README.md): Send `C` first to center at 90°. Then `A` through `E` select 45°, 67°, 90°, 112°, and 135°. `A<degrees>` accepts 45–135°, `S` stops motion, and `?` shows status.
+  [Uno 기울기 제어](hoops_bluetooth_angle/README.md): 먼저 `C`를 보내 90°로 중앙 정렬합니다. 이후 `A`부터 `E`까지 45°, 67°, 90°, 112°, 135°를 선택합니다. `A<degrees>`는 45~135°를 허용하고, `S`는 움직임을 멈추며, `?`는 상태를 표시합니다.
 - [macOS BLE terminal](ble_terminal/README.md): Connects to the CC2541 module through service FFE0 and characteristic FFE1.
   [macOS BLE 터미널](ble_terminal/README.md): 서비스 FFE0과 특성 FFE1을 통해 CC2541 모듈에 연결합니다.
 - Other sketch folders contain earlier diagnostics and sweep experiments.
@@ -29,16 +29,16 @@ BLE 연결은 아직 시제품 단계입니다. 서보가 움직이는 동안 �
 
 | Connection<br>연결 | Pin or supply<br>핀 또는 전원 |
 | --- | --- |
-| Servo signal<br>서보 신호 | Uno D9 |
-| Servo power<br>서보 전원 | Separate regulated 5–6 V supply with at least 2 A capacity<br>별도의 안정적인 5~6V 전원, 최소 2A 용량 |
-| Servo ground<br>서보 GND | Connect to Uno GND<br>Uno GND에 연결 |
+| 180° tilt servo signal<br>180° 기울기 서보 신호 | Uno D9 |
+| Tilt servo power<br>기울기 서보 전원 | Separate regulated supply matching the servo rating; size it for the motor load<br>서보 정격에 맞는 별도의 안정적인 전원; 모터 부하에 맞는 전류 용량 |
+| Tilt servo ground<br>기울기 서보 GND | Connect to Uno GND<br>Uno GND에 연결 |
 | CC2541 TXD | Uno D10 |
 | CC2541 RXD | Uno D11 through 1 kΩ; also connect RXD to GND through 2 kΩ<br>Uno D11에서 1kΩ을 거쳐 연결하고 RXD에서 GND로 2kΩ 연결 |
 | CC2541 VCC/GND | Uno 5 V/GND, only if the ZS-040 carrier board accepts a 5 V input<br>ZS-040 기판이 5V 입력을 허용하는 경우에만 Uno 5V/GND에 연결 |
 
-Do not power the servo from the Uno 5 V pin or connect a 9 V battery directly to it. After unplugging the laptop, the Uno still needs power, such as a USB power bank. Upload sketches to the Uno by USB; this BLE module does not replace USB uploading.
+Do not power either motor from the Uno 5 V pin or connect a 9 V battery directly to a servo. After unplugging the laptop, the Uno still needs power, such as a USB power bank. Upload sketches to the Uno by USB; this BLE module does not replace USB uploading.
 
-Uno의 5V 핀으로 서보에 전원을 공급하거나 9V 배터리를 서보에 직접 연결하지 마세요. 노트북을 분리한 뒤에도 Uno에는 USB 보조 배터리 같은 전원이 필요합니다. 스케치는 USB로 Uno에 업로드해야 하며, 이 BLE 모듈은 USB 업로드를 대신하지 않습니다.
+Uno의 5V 핀으로 어느 모터에도 전원을 공급하거나 9V 배터리를 서보에 직접 연결하지 마세요. 노트북을 분리한 뒤에도 Uno에는 USB 보조 배터리 같은 전원이 필요합니다. 스케치는 USB로 Uno에 업로드해야 하며, 이 BLE 모듈은 USB 업로드를 대신하지 않습니다.
 
 ## Start the BLE terminal
 ## BLE 터미널 시작

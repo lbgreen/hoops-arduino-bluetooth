@@ -27,6 +27,9 @@ The sketch sends **no servo signal at startup**. First send `C` or `A135`; later
 ## Wiring
 ## 배선
 
+[See the BLE wiring diagram](../docs/ble_wiring.svg).
+[BLE 배선도 보기](../docs/ble_wiring.svg).
+
 | Part<br>부품 | Arduino Uno or supply<br>Arduino Uno 또는 전원 |
 | --- | --- |
 | MG996R signal<br>MG996R 신호 | D9 |

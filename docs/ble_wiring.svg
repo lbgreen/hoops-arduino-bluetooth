@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title description">
+  <title id="title">Arduino Uno and CC2541 BLE wiring with a 1 kΩ / 2 kΩ voltage divider</title>
+  <desc id="description">Uno 5 V goes to module VCC only if the carrier is rated for 5 V. Module TXD goes to Uno D10. Uno D11 goes through 1 kΩ to module RXD, with 2 kΩ from RXD to shared ground. Both GND pins are connected.</desc>
+  <defs>
+    <style>
+      .background { fill: #f8fafc; }
+      .board { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .heading { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subheading { font: 18px 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif; fill: #475569; }
+      .board-title { font: 700 24px Arial, sans-serif; fill: #0f172a; }
+      .board-subtitle { font: 16px 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif; fill: #64748b; }
+      .pin { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .wire-label { font: 16px Arial, sans-serif; fill: #334155; }
+      .resistor-label { font: 700 19px Arial, sans-serif; fill: #9a3412; }
+      .note { font: 17px Arial, sans-serif; fill: #0f172a; }
+      .note-ko { font: 16px 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif; fill: #475569; }
+    </style>
+    <marker id="arrow-left" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M 10 0 L 0 5 L 10 10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-right" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="background" width="1200" height="820"/>
+  <text class="heading" x="60" y="48">BLE wiring: Arduino Uno ↔ CC2541 / ZS-040</text>
+  <text class="subheading" x="60" y="78">BLE 배선: Arduino Uno ↔ CC2541 / ZS-040</text>
+
+  <rect class="board" x="55" y="118" width="285" height="430" rx="18"/>
+  <rect class="board" x="860" y="118" width="285" height="430" rx="18"/>
+  <text class="board-title" x="80" y="158">Arduino Uno</text>
+  <text class="board-subtitle" x="80" y="181">5 V logic / 5V 신호</text>
+  <text class="board-title" x="885" y="158">CC2541 / ZS-040</text>
+  <text class="board-subtitle" x="885" y="181">BLE UART module / BLE UART 모듈</text>
+
+  <text class="pin" x="267" y="207">5V</text>
+  <text class="pin" x="267" y="297">D10</text>
+  <text class="pin" x="267" y="387">D11</text>
+  <text class="pin" x="262" y="507">GND</text>
+  <text class="pin" x="884" y="207">VCC</text>
+  <text class="pin" x="884" y="297">TXD</text>
+  <text class="pin" x="884" y="387">RXD</text>
+  <text class="pin" x="884" y="507">GND</text>
+
+  <circle cx="340" cy="200" r="6" fill="#16a34a"/>
+  <circle cx="860" cy="200" r="6" fill="#16a34a"/>
+  <path d="M 340 200 H 860" fill="none" stroke="#16a34a" stroke-width="5"/>
+  <rect x="441" y="210" width="370" height="48" rx="8" fill="#dcfce7"/>
+  <text class="wire-label" x="455" y="230">5 V only if carrier board is rated for it</text>
+  <text class="note-ko" x="455" y="250">기판이 5V 입력을 허용할 때만 연결</text>
+
+  <circle cx="340" cy="290" r="6" fill="#2563eb"/>
+  <circle cx="860" cy="290" r="6" fill="#2563eb"/>
+  <path d="M 855 290 H 349" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#arrow-left)"/>
+  <text class="wire-label" x="490" y="270">Commands: module TXD → Uno D10</text>
+  <text class="note-ko" x="490" y="285">명령: 모듈 TXD → Uno D10</text>
+
+  <circle cx="340" cy="380" r="6" fill="#ea580c"/>
+  <circle cx="860" cy="380" r="6" fill="#ea580c"/>
+  <path d="M 340 380 H 520" fill="none" stroke="#ea580c" stroke-width="5"/>
+  <path d="M 630 380 H 850" fill="none" stroke="#ea580c" stroke-width="5" marker-end="url(#arrow-right)"/>
+  <rect x="520" y="363" width="110" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="4"/>
+  <text class="resistor-label" x="552" y="354">1 kΩ</text>
+  <text class="wire-label" x="385" y="438">Replies: Uno D11 → module RXD</text>
+  <text class="note-ko" x="385" y="458">응답: Uno D11 → 모듈 RXD</text>
+
+  <circle cx="705" cy="380" r="8" fill="#ea580c"/>
+  <path d="M 705 380 V 434 M 705 476 V 500" fill="none" stroke="#ea580c" stroke-width="5"/>
+  <rect x="688" y="434" width="34" height="42" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="4"/>
+  <text class="resistor-label" x="730" y="463">2 kΩ</text>
+
+  <circle cx="340" cy="500" r="6" fill="#334155"/>
+  <circle cx="860" cy="500" r="6" fill="#334155"/>
+  <path d="M 340 500 H 860" fill="none" stroke="#334155" stroke-width="5"/>
+  <circle cx="705" cy="500" r="8" fill="#334155"/>
+  <text class="wire-label" x="476" y="491">Shared ground / 공통 GND</text>
+
+  <rect x="55" y="575" width="1090" height="188" rx="16" fill="#e2e8f0"/>
+  <text class="note" x="80" y="607">D11 outputs 5 V. The 1 kΩ / 2 kΩ divider reduces the signal at RXD to about 3.3 V.</text>
+  <text class="note-ko" x="80" y="634">D11은 5V를 출력합니다. 1kΩ / 2kΩ 분배기로 RXD의 전압을 약 3.3V로 낮춥니다.</text>
+  <text class="note" x="80" y="668">For commands only, leave D11 → RXD disconnected; Arduino replies will not appear over BLE.</text>
+  <text class="note-ko" x="80" y="695">명령만 보낼 경우 D11 → RXD를 연결하지 않아도 되지만, BLE에서 Arduino 응답을 볼 수 없습니다.</text>
+  <text class="note" x="80" y="729">Tilt servo signal: D9. The 360° shooting motor is not shown until its type and pin are confirmed.</text>
+  <text class="note-ko" x="80" y="752">기울기 서보 신호: D9. 360° 발사 모터의 종류와 핀이 확인되기 전까지 그림에 포함하지 않았습니다.</text>
+</svg>

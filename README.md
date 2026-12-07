@@ -22,6 +22,11 @@ BLE 연결은 아직 시제품 단계입니다. 서보가 움직이는 동안 �
 ## Wiring
 ## 배선
 
+![BLE wiring with a 1 kΩ / 2 kΩ voltage divider](docs/ble_wiring.svg)
+
+[Open the wiring diagram at full size](docs/ble_wiring.svg).
+[배선도를 크게 보기](docs/ble_wiring.svg).
+
 | Connection<br>연결 | Pin or supply<br>핀 또는 전원 |
 | --- | --- |
 | Servo signal<br>서보 신호 | Uno D9 |

@@ -10,8 +10,8 @@ Hoops 발사 장치를 시험하기 위한 아두이노 스케치와 macOS BLE �
 
 - [Uno tilt control](hoops_bluetooth_angle/README.md): Send `C` first to center at 90°. Then `A` through `E` select 45°, 67°, 90°, 112°, and 135°. `A<degrees>` accepts 45–135°, `S` stops motion, and `?` shows status.
   [Uno 기울기 제어](hoops_bluetooth_angle/README.md): 먼저 `C`를 보내 90°로 중앙 정렬합니다. 이후 `A`부터 `E`까지 45°, 67°, 90°, 112°, 135°를 선택합니다. `A<degrees>`는 45~135°를 허용하고, `S`는 움직임을 멈추며, `?`는 상태를 표시합니다.
-- [macOS BLE terminal](ble_terminal/README.md): Connects to the CC2541 module through service FFE0 and characteristic FFE1.
-  [macOS BLE 터미널](ble_terminal/README.md): 서비스 FFE0과 특성 FFE1을 통해 CC2541 모듈에 연결합니다.
+- [macOS BLE terminal and graphical control](ble_terminal/README.md): Connects to the CC2541 module through service FFE0 and characteristic FFE1.
+  [macOS BLE 터미널 및 그래픽 제어](ble_terminal/README.md): 서비스 FFE0과 특성 FFE1을 통해 CC2541 모듈에 연결합니다.
 - Other sketch folders contain earlier diagnostics and sweep experiments.
   다른 스케치 폴더에는 이전 진단 코드와 반복 이동 시험 코드가 들어 있습니다.
 

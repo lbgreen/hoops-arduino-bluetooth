@@ -1,6 +1,19 @@
 # BLE terminal for Hoops (macOS)
 # Hoops용 BLE 터미널(macOS)
 
+## Graphical tilt control
+## 그래픽 기울기 제어
+
+Run the local control window from the `hoops` repository root after installing the requirements below:
+아래의 필수 패키지를 설치한 뒤 `hoops` 저장소의 최상위 폴더에서 로컬 제어 창을 실행하세요.
+
+```bash
+ble_terminal/.venv/bin/python ble_terminal/ble_control_ui.py
+```
+
+The window scans for the BLE module and connects automatically when it finds one Hoops module. If several are listed, select yours and press **Connect**. The connection checks `?` without moving a motor. Press **C** to center the 180° tilt servo before using the other positions or the angle slider. **Stop / hold** keeps the last position; it does not cut servo power. The 360° shooting motor is not controlled by this window.
+창이 BLE 모듈을 검색하고 Hoops 모듈이 하나만 발견되면 자동으로 연결합니다. 여러 개가 나타나면 해당 모듈을 선택하고 **Connect**를 누르세요. 연결 시 모터를 움직이지 않고 `?`로 확인합니다. 다른 위치나 각도 슬라이더를 사용하기 전에 **C**를 눌러 180° 기울기 서보를 중앙에 맞추세요. **Stop / hold**는 마지막 위치를 유지하며 서보 전원을 차단하지 않습니다. 이 창은 360° 발사 모터를 제어하지 않습니다.
+
 The ZS-040 board with a **CC2541** uses Bluetooth Low Energy. It normally does not create a classic `/dev/cu.HC-05` serial port. This Python script scans for BLE devices and connects to the UART service.
 
 **CC2541**이 장착된 ZS-040 기판은 저전력 블루투스를 사용합니다. 일반적으로 기존 방식의 `/dev/cu.HC-05` 시리얼 포트를 만들지 않습니다. 이 Python 스크립트는 BLE 장치를 검색하고 UART 서비스에 연결합니다.

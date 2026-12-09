@@ -15,6 +15,10 @@ Chrome's Web Bluetooth supports BLE only, so these Bluetooth Classic devices nee
 
 크롬의 웹 블루투스는 BLE만 지원하므로 일반 블루투스 기기에는 전용 앱이 필요합니다. 앱은 명령만 보내며 아두이노 코드를 바꿀 수 없습니다. 아직 실제 폰에서 시험하지 않았습니다.
 
+Step-by-step guide for the competition (Korean): [USER_GUIDE_ko.md](USER_GUIDE_ko.md)
+
+대회용 단계별 사용 설명서: [USER_GUIDE_ko.md](USER_GUIDE_ko.md)
+
 ## Wiring for Hoops
 ## Hoops 배선
 

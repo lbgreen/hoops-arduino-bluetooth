@@ -10,7 +10,7 @@ R8=$SDK/r8.jar
 rm -rf build && mkdir -p build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/base.apk -I "$AJ" --manifest AndroidManifest.xml build/res.zip \
-  --min-sdk-version 21 --target-sdk-version 34 --version-code 1 --version-name 1.0
+  --min-sdk-version 21 --target-sdk-version 34 --version-code 2 --version-name 2.0
 javac -Xlint:-options -source 8 -target 8 -encoding UTF-8 \
   -bootclasspath "$AJ:$BT/core-lambda-stubs.jar" -d build/classes $(find src -name '*.java')
 java -cp "$R8" com.android.tools.r8.D8 --release --min-api 21 --lib "$AJ" \

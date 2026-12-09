@@ -12,8 +12,8 @@ Hoops 발사 장치를 시험하기 위한 아두이노 스케치와 macOS BLE �
   [Uno 기울기 제어](hoops_bluetooth_angle/README.md): 먼저 `C`를 보내 90°로 중앙 정렬합니다. 이후 `A`부터 `E`까지 45°, 67°, 90°, 112°, 135°를 선택합니다. `A<degrees>`는 45~135°를 허용하고, `S`는 움직임을 멈추며, `?`는 상태를 표시합니다.
 - [macOS BLE terminal and graphical control](ble_terminal/README.md): Connects to the CC2541 module through service FFE0 and characteristic FFE1.
   [macOS BLE 터미널 및 그래픽 제어](ble_terminal/README.md): 서비스 FFE0과 특성 FFE1을 통해 CC2541 모듈에 연결합니다.
-- [Android app for HC-05/HC-06](android_app/README.md): Controls the tilt sketch from a phone over Bluetooth Classic with buttons and a slider.
-  [HC-05/HC-06용 안드로이드 앱](android_app/README.md): 폰에서 일반 블루투스로 버튼과 슬라이더를 써서 기울기 스케치를 조종합니다.
+- [Android app for Hoops and EV3](android_app/README.md): Drives the EV3 with W/A/S/D buttons and controls the tilt sketch through HC-05/HC-06, both from one phone at the same time.
+  [Hoops·EV3 안드로이드 앱](android_app/README.md): 폰 하나로 EV3를 W/A/S/D 버튼으로 주행하고 HC-05/HC-06으로 기울기 스케치를 동시에 조종합니다.
 - [EV3 PC remote](ev3_pc_remote/README.md): Drives a LEGO EV3 robot from Windows over Bluetooth with W/A/S/D and a number-key speed limit.
   [EV3 PC 조종기](ev3_pc_remote/README.md): Windows에서 블루투스로 LEGO EV3 로봇을 W/A/S/D로 조종하고 숫자키로 최고 속도를 제한합니다.
 - Other sketch folders contain earlier diagnostics and sweep experiments.

@@ -8,7 +8,7 @@
     <uses-feature android:name="android.hardware.bluetooth" android:required="true" />
 
     <application
-        android:label="Hoops 조종"
+        android:label="Hoops·EV3 조종"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="false"
         android:theme="@android:style/Theme.Material.Light.DarkActionBar">
